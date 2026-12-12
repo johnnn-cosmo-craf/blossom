@@ -43,7 +43,7 @@ tailwind.config = { theme: { extend: {
   #progressBar{ position:fixed; top:0; left:0; height:4px; width:0%; z-index:60; background:linear-gradient(90deg,#f5599b,#c084fc,#7dd3fc); box-shadow:0 0 12px rgba(245,89,155,.6); }
 
   .glass{ position:relative; overflow:hidden; background:rgba(255,255,255,.82); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border:1.5px solid rgba(255,255,255,.95); box-shadow:0 12px 34px -10px rgba(236,72,153,.28), inset 0 1px 0 rgba(255,255,255,.9); transition:all .4s cubic-bezier(.175,.885,.32,1.275); }
-  .glass::after{ content:''; position:absolute; top:0; left:-80%; width:55%; height:100%; background:linear-gradient(120deg,transparent,rgba(255,255,255,.75),transparent); transform:skewX(-20deg); pointer-events:none; opacity:0; }
+  .glass::after{ content:''; position:absolute; top:0; left:-80%; width:55%; height:100%; background:linear-gradient(120deg,transparent,rgba(255,255,255,.75),transparent); transform:skewX(-20deg); pointer-events:none; opacity:0; z-index:1; }
   .glass:hover{ transform:translateY(-7px) scale(1.015); box-shadow:0 26px 50px -14px rgba(236,72,153,.42), 0 0 0 2px rgba(255,126,179,.4); border-color:#ffa3c8; }
   .glass:hover::after{ animation:shineSweep .9s ease; }
   @keyframes shineSweep{ 0%{left:-80%;opacity:0;} 20%{opacity:1;} 100%{left:130%;opacity:0;} }
@@ -54,11 +54,34 @@ tailwind.config = { theme: { extend: {
 
   .text-cute-gradient{ background:linear-gradient(90deg,#f5599b,#c084fc,#7dd3fc,#f5599b); background-size:300% 100%; -webkit-background-clip:text; background-clip:text; color:transparent; animation:shimmer 6s linear infinite; filter:drop-shadow(0 2px 6px rgba(255,255,255,.9)); }
 
-  .btn-cute{ position:relative; overflow:hidden; background:linear-gradient(135deg,#f5599b,#c084fc); box-shadow:0 8px 22px -6px rgba(245,89,155,.6); transition:all .3s cubic-bezier(.34,1.56,.64,1); }
+  .btn-cute{ position:relative; overflow:hidden; background:linear-gradient(135deg,#f5599b,#c084fc); box-shadow:0 8px 22px -6px rgba(245,89,155,.6); transition:all .3s cubic-bezier(.34,1.56,.64,1); animation:btnPulse 2.6s ease-in-out infinite; }
   .btn-cute::after{ content:''; position:absolute; top:0; left:-80%; width:55%; height:100%; background:linear-gradient(120deg,transparent,rgba(255,255,255,.6),transparent); transform:skewX(-20deg); }
   .btn-cute:hover{ transform:translateY(-3px) scale(1.05); filter:brightness(1.07); }
   .btn-cute:hover::after{ animation:shineSweep .8s ease; }
   .btn-cute:active{ transform:scale(.95); }
+  @keyframes btnPulse{ 0%,100%{box-shadow:0 8px 22px -6px rgba(245,89,155,.55);} 50%{box-shadow:0 12px 30px -4px rgba(192,132,252,.75), 0 0 24px 2px rgba(245,89,155,.4);} }
+
+  .buy-btn{ position:relative; overflow:hidden; width:100%; display:flex; align-items:center; justify-content:center; gap:.5rem;
+    color:#fff; font-family:'Quicksand'; font-weight:700; font-size:1rem; padding:.95rem 1rem; border-radius:1rem; cursor:pointer; border:none;
+    background:linear-gradient(135deg,var(--g1),var(--g2));
+    box-shadow:0 6px 18px -4px var(--glow);
+    animation:buyPulse 2.6s ease-in-out infinite;
+    transition:transform .3s cubic-bezier(.34,1.56,.64,1), filter .3s;
+    text-shadow:0 1px 3px rgba(0,0,0,.25);
+  }
+  .buy-btn::after{ content:''; position:absolute; top:0; left:-80%; width:55%; height:100%; background:linear-gradient(120deg,transparent,rgba(255,255,255,.65),transparent); transform:skewX(-20deg); }
+  .buy-btn:hover{ transform:translateY(-3px) scale(1.04); filter:brightness(1.1); }
+  .buy-btn:hover::after{ animation:shineSweep .8s ease; }
+  .buy-btn:active{ transform:scale(.96); }
+  @keyframes buyPulse{
+    0%,100%{ box-shadow:0 6px 18px -4px var(--glow), 0 0 0 0 var(--glow); }
+    50%{ box-shadow:0 10px 28px -2px var(--glow), 0 0 22px 3px var(--glow); }
+  }
+  .buy-rogue  { --g1:#22d3ee; --g2:#0891b2; --glow:rgba(6,182,212,.65); }
+  .buy-phantom{ --g1:#fbbf24; --g2:#f59e0b; --glow:rgba(245,158,11,.65); }
+  .buy-eclipse{ --g1:#f472b6; --g2:#ec4899; --glow:rgba(236,72,153,.7); }
+  .buy-blossom{ --g1:#c084fc; --g2:#a855f7; --glow:rgba(168,85,247,.7); }
+  .buy-eternal{ --g1:#60a5fa; --g2:#3b82f6; --glow:rgba(59,130,246,.7); }
 
   .stat-box{ background:rgba(255,255,255,.9); border:1.5px solid #ffe4f1; transition:all .3s ease; }
   .glass:hover .stat-box{ border-color:#ffc9e0; background:#fff5f9; transform:translateY(-2px); }
@@ -67,8 +90,8 @@ tailwind.config = { theme: { extend: {
   .currency-btn.active{ background:linear-gradient(135deg,#f5599b,#c084fc); color:#fff; box-shadow:0 4px 14px rgba(245,89,155,.45); }
 
   .petals{ position:fixed; inset:0; pointer-events:none; z-index:5; overflow:hidden; }
-  .petal{ position:absolute; top:-8vh; animation:fall linear infinite; opacity:.9; filter:drop-shadow(0 3px 5px rgba(236,72,153,.3)); }
-  @keyframes fall{ 0%{transform:translateY(-8vh) translateX(0) rotate(0); opacity:0;} 8%{opacity:.95;} 50%{transform:translateY(52vh) translateX(45px) rotate(180deg);} 100%{transform:translateY(110vh) translateX(-35px) rotate(360deg); opacity:.35;} }
+  .petal{ position:absolute; animation:fall linear infinite; opacity:.9; filter:drop-shadow(0 3px 5px rgba(236,72,153,.3)); }
+  @keyframes fall{ 0%{transform:translateY(-10vh) translateX(0) rotate(0); opacity:0;} 8%{opacity:.95;} 50%{transform:translateY(52vh) translateX(45px) rotate(180deg);} 100%{transform:translateY(110vh) translateX(-35px) rotate(360deg); opacity:.35;} }
 
   .spark{ position:fixed; z-index:9999; pointer-events:none; animation:sparkPop .8s ease-out forwards; }
   @keyframes sparkPop{ 0%{transform:translate(-50%,-50%) scale(.3) rotate(0); opacity:1;} 100%{transform:translate(-50%,-90%) scale(1.1) rotate(180deg); opacity:0;} }
@@ -109,7 +132,6 @@ tailwind.config = { theme: { extend: {
   #buyModal.modal-open #modalCard{ transform:scale(1) translateY(0); opacity:1; }
   .modal-pink{ background:linear-gradient(135deg,#fff0f7 0%,#ffe4f1 45%,#f6e8ff 100%); }
 
-  /* ═══════ 🌸 SALE COUNTDOWN ═══════ */
   .sale-banner{ background:linear-gradient(120deg, rgba(255,255,255,.9), rgba(255,228,241,.85), rgba(246,232,255,.9)); }
   .count-box{ min-width:74px; padding:.8rem .5rem; border-radius:1.2rem; background:linear-gradient(135deg,#f5599b,#c084fc); color:#fff; box-shadow:0 10px 24px -8px rgba(245,89,155,.55); text-align:center; }
   .count-box span{ font-family:'Quicksand'; font-size:1.9rem; font-weight:700; line-height:1; display:block; font-variant-numeric:tabular-nums; }
@@ -119,12 +141,10 @@ tailwind.config = { theme: { extend: {
   .sale-badge{ background:linear-gradient(90deg,#f5599b,#c084fc); animation:shimmer 4s linear infinite; background-size:300% 100%; }
   .sale-off{ animation:bounceCute 2.2s ease-in-out infinite; }
 
-  /* ═══════ 📊 LIVE STATS ═══════ */
   .stat-chip{ text-align:center; padding:1rem .5rem; }
   .stat-chip .num{ font-family:'Quicksand'; font-size:1.7rem; font-weight:700; color:#e13d84; line-height:1.1; }
   .stat-chip .lbl{ font-size:.65rem; text-transform:uppercase; letter-spacing:.1em; font-weight:800; color:#be2a6c; opacity:.75; margin-top:.25rem; }
 
-  /* ═══════ ❓ FAQ ═══════ */
   .faq-body{ max-height:0; overflow:hidden; opacity:0; transition:max-height .45s cubic-bezier(.4,0,.2,1), opacity .3s ease; }
   .faq.open .faq-body{ max-height:340px; opacity:1; }
   .faq.open .faq-chevron{ transform:rotate(180deg); }
@@ -247,7 +267,7 @@ tailwind.config = { theme: { extend: {
           <button onclick="togglePerks('perks-rogue',this)" class="w-full py-2.5 rounded-2xl bg-sakura-50 border border-sakura-200 text-sakura-600 font-bold hover:bg-sakura-100 transition-all flex items-center justify-center gap-2 mb-4 group/btn"><span>See All 8 Perks</span><i class="fas fa-chevron-down text-xs transition-transform group-data-[open=true]/btn:rotate-180"></i></button>
           <div id="perks-rogue" class="perk-dropdown mb-4"><ul class="text-sm text-sakura-700 space-y-2 bg-white/85 p-4 rounded-2xl border border-sakura-100">
             <li>🌸 /glow <b>(Aqua Rank Color Glow)</b></li><li>🌸 [item], [inv], [ec] in Chat</li><li>🌸 2x Player Warps (/pw)</li><li>🌸 4x /sethome</li><li>🌸 4x /ah Listing</li><li>🌸 /cartographytable, /workbench, /enderchest, /disposal, /depth</li><li>🌸 Aqua Chat Color</li><li>🌸 Rogue Kit (/kit rogue)</li></ul></div>
-          <button onclick="openModal('Rogue Rank','₹79','$0.84','rogue.jpg','')" class="mt-auto w-full py-3.5 rounded-2xl bg-cyan-100 border-2 border-cyan-300 text-cyan-700 font-display font-bold hover:bg-cyan-400 hover:text-white transition-all shadow-md">Buy Rogue 🛒</button>
+          <button onclick="openModal('Rogue Rank','₹79','$0.84','rogue.jpg','')" class="buy-btn buy-rogue mt-auto">Buy Rogue 🛒</button>
         </div>
       </div>
       <!-- PHANTOM -->
@@ -269,7 +289,7 @@ tailwind.config = { theme: { extend: {
           <button onclick="togglePerks('perks-phantom',this)" class="w-full py-2.5 rounded-2xl bg-sakura-50 border border-sakura-200 text-sakura-600 font-bold hover:bg-sakura-100 transition-all flex items-center justify-center gap-2 mb-4 group/btn"><span>See All 8 Perks</span><i class="fas fa-chevron-down text-xs transition-transform group-data-[open=true]/btn:rotate-180"></i></button>
           <div id="perks-phantom" class="perk-dropdown mb-4"><ul class="text-sm text-sakura-700 space-y-2 bg-white/85 p-4 rounded-2xl border border-sakura-100">
             <li>🦋 /glow <b>(Gold Rank Color Glow)</b></li><li>🦋 [item], [inv], [ec] in Chat</li><li>🦋 3x Player Warps (/pw)</li><li>🦋 5x /sethome</li><li>🦋 6x /ah Listing</li><li>🦋 /cartographytable, /smithingtable, /stonecutter, /enderchest, /grindstone, /workbench, /disposal, /getpos, /anvil, /depth</li><li>🦋 4 Chat Colors</li><li>🦋 Phantom Kit (/kit phantom)</li></ul></div>
-          <button onclick="openModal('Phantom Rank','₹199','$3.18','phantom.jpg','')" class="mt-auto w-full py-3.5 rounded-2xl bg-amber-100 border-2 border-amber-300 text-amber-600 font-display font-bold hover:bg-amber-400 hover:text-white transition-all shadow-md">Buy Phantom 🛒</button>
+          <button onclick="openModal('Phantom Rank','₹199','$3.18','phantom.jpg','')" class="buy-btn buy-phantom mt-auto">Buy Phantom 🛒</button>
         </div>
       </div>
       <!-- ECLIPSE -->
@@ -292,7 +312,7 @@ tailwind.config = { theme: { extend: {
           <button onclick="togglePerks('perks-eclipse',this)" class="w-full py-2.5 rounded-2xl bg-sakura-50 border border-sakura-200 text-sakura-600 font-bold hover:bg-sakura-100 transition-all flex items-center justify-center gap-2 mb-4 group/btn"><span>See All 11 Perks</span><i class="fas fa-chevron-down text-xs transition-transform group-data-[open=true]/btn:rotate-180"></i></button>
           <div id="perks-eclipse" class="perk-dropdown mb-4"><ul class="text-sm text-sakura-700 space-y-2 bg-white/85 p-4 rounded-2xl border border-sakura-100">
             <li>🌺 /glow <b>(Pink Rank Color Glow)</b></li><li>🌺 [item], [inv], [ec] in Chat</li><li>🌺 👑 Command Cooldown Bypass</li><li>🌺 4x Player Warps (/pw)</li><li>🌺 6x /sethome</li><li>🌺 8x /ah Listing</li><li>🌺 /claimban & /claimprivate</li><li>🌺 /condense, /feed, /hat, /getpos, /depth</li><li>🌺 /cartographytable, /smithingtable, /stonecutter, /enderchest, /grindstone, /workbench, /disposal, /anvil</li><li>🌺 8 Chat Colors</li><li>🌺 Eclipse Kit (/kit eclipse)</li></ul></div>
-          <button onclick="openModal('Eclipse Rank','₹499','$5.30','eclipse.jpg','')" class="mt-auto w-full py-3.5 rounded-2xl bg-sakura-100 border-2 border-sakura-300 text-sakura-600 font-display font-bold hover:bg-sakura-500 hover:text-white transition-all shadow-md">Buy Eclipse 🛒</button>
+          <button onclick="openModal('Eclipse Rank','₹499','$5.30','eclipse.jpg','')" class="buy-btn buy-eclipse mt-auto">Buy Eclipse 🛒</button>
         </div>
       </div>
       <!-- BLOSSOM -->
@@ -315,7 +335,7 @@ tailwind.config = { theme: { extend: {
           <button onclick="togglePerks('perks-blossom',this)" class="w-full py-2.5 rounded-2xl bg-sakura-50 border border-sakura-200 text-sakura-600 font-bold hover:bg-sakura-100 transition-all flex items-center justify-center gap-2 mb-4 group/btn"><span>See All 11 Perks</span><i class="fas fa-chevron-down text-xs transition-transform group-data-[open=true]/btn:rotate-180"></i></button>
           <div id="perks-blossom" class="perk-dropdown mb-4"><ul class="text-sm text-sakura-700 space-y-2 bg-white/85 p-4 rounded-2xl border border-sakura-100">
             <li>💜 🕊️ Native ClaimFly (/claimfly)</li><li>💜 👑 Command Cooldown Bypass</li><li>💜 /glow <b>(White Rank Color Glow)</b></li><li>💜 [item], [inv], [ec] in Chat</li><li>💜 5x Player Warps (/pw)</li><li>💜 7x /sethome</li><li>💜 10x /ah Listing</li><li>💜 /claimban & /claimprivate</li><li>💜 /heal, /loom, /near, /condense, /feed, /hat, /getpos, /depth, /anvil, /smithingtable, /stonecutter, /enderchest, /grindstone, /workbench, /disposal, /cartographytable</li><li>💜 15 Chat Colors + Glacier Shimmer ❄️</li><li>💜 Blossom Kit (/kit blossom)</li></ul></div>
-          <button onclick="openModal('Blossom Rank','₹799','$8.49','blossom.jpg','')" class="mt-auto w-full py-3.5 rounded-2xl bg-purple-100 border-2 border-purple-300 text-purple-600 font-display font-bold hover:bg-purple-500 hover:text-white transition-all shadow-md">Buy Blossom 🛒</button>
+          <button onclick="openModal('Blossom Rank','₹799','$8.49','blossom.jpg','')" class="buy-btn buy-blossom mt-auto">Buy Blossom 🛒</button>
         </div>
       </div>
       <!-- ETERNAL -->
@@ -338,7 +358,7 @@ tailwind.config = { theme: { extend: {
           <button onclick="togglePerks('perks-eternal',this)" class="w-full py-2.5 rounded-2xl bg-sakura-50 border border-sakura-200 text-sakura-600 font-bold hover:bg-sakura-100 transition-all flex items-center justify-center gap-2 mb-4 group/btn"><span>See All 13 Perks</span><i class="fas fa-chevron-down text-xs transition-transform group-data-[open=true]/btn:rotate-180"></i></button>
           <div id="perks-eternal" class="perk-dropdown mb-4"><ul class="text-sm text-sakura-700 space-y-2 bg-white/85 p-4 rounded-2xl border border-sakura-100">
             <li>🌈 🕊️ Native ClaimFly (/claimfly)</li><li>🌈 👑 Command Cooldown Bypass</li><li>🌈 /glow <b>(Blue Rank Color Glow)</b></li><li>🌈 /repair all 🔧</li><li>🌈 /ptime & /pweather 🌦️</li><li>🌈 [item], [inv], [ec] in Chat</li><li>🌈 6x Player Warps (/pw)</li><li>🌈 8x /sethome</li><li>🌈 12x /ah Listing</li><li>🌈 /claimban & /claimprivate</li><li>🌈 /heal, /loom, /near, /condense, /feed, /hat, /getpos, /depth, /anvil, /smithingtable, /stonecutter, /enderchest, /grindstone, /workbench, /disposal, /cartographytable</li><li>🌈 All Chat Colors + Aurora Deep ✨</li><li>🌈 Customizable Kit 🎨</li></ul></div>
-          <button onclick="openModal('Eternal Rank','₹1999','$21.23','eternal.jpg','')" class="mt-auto w-full py-3.5 rounded-2xl bg-sky-100 border-2 border-sky-300 text-sky-600 font-display font-bold hover:bg-sky-400 hover:text-white transition-all shadow-md">Buy Eternal 🛒</button>
+          <button onclick="openModal('Eternal Rank','₹1999','$21.23','eternal.jpg','')" class="buy-btn buy-eternal mt-auto">Buy Eternal 🛒</button>
         </div>
       </div>
     </div>
@@ -489,11 +509,9 @@ function togglePerks(id,btn){ const d=document.getElementById(id),open=d.classLi
   document.querySelectorAll('.perk-dropdown').forEach(x=>{x.classList.remove('open');x.previousElementSibling.setAttribute('data-open','false');});
   if(!open){ d.classList.add('open'); btn.setAttribute('data-open','true'); } }
 
-/* ❓ FAQ */
 function toggleFaq(btn){ const f=btn.closest('.faq'); const wasOpen=f.classList.contains('open');
   document.querySelectorAll('.faq.open').forEach(x=>x.classList.remove('open')); if(!wasOpen) f.classList.add('open'); }
 
-/* ═══════ 🌸 SALE COUNTDOWN ═══════ */
 let saleEnd=+localStorage.getItem('blossomSaleEnd');
 if(!saleEnd || saleEnd < Date.now()){ saleEnd=Date.now()+48*3600*1000; localStorage.setItem('blossomSaleEnd',saleEnd); }
 function tickSale(){
@@ -506,7 +524,6 @@ function tickSale(){
 }
 tickSale(); setInterval(tickSale,1000);
 
-/* ═══════ 📊 COUNT-UP STATS ═══════ */
 function countUp(el,target,decimals=0,dur=1600){
   const start=performance.now();
   function step(t){ const p=Math.min(1,(t-start)/dur), e=1-Math.pow(1-p,3), v=target*e;
@@ -518,7 +535,6 @@ const countObs=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting)
   countUp(el, parseFloat(el.dataset.target)||0, parseInt(el.dataset.decimals)||0); countObs.unobserve(el); } }),{threshold:.5});
 document.querySelectorAll('.count').forEach(el=>countObs.observe(el));
 
-/* ═══════ MODAL ═══════ */
 function openModal(name,inr,usd,img,emoji){
   const m=document.getElementById('buyModal'), icon=document.getElementById('modalItemIcon');
   if(name){ document.getElementById('modalItemName').textContent=name; document.getElementById('modalItemPrice').textContent=(currentCurrency==='USD'?usd:inr)||'';
@@ -533,7 +549,6 @@ document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeModal(); });
 
 function copyIP(btn){ navigator.clipboard.writeText('play.blossommc.in').then(()=>{ const o=btn.innerHTML; btn.innerHTML='<i class="fas fa-check"></i> Copied!'; setTimeout(()=>btn.innerHTML=o,1500); }).catch(()=>{}); }
 
-/* ═══════ LIVE PLAYERS ═══════ */
 let playersCounted=false;
 async function fetchPlayers(){
   try{
@@ -551,10 +566,29 @@ async function fetchPlayers(){
 }
 fetchPlayers(); setInterval(fetchPlayers,30000);
 
-/* petals + sparkles + burst + progress + parallax */
-(function makePetals(){ const c=document.getElementById('petals'), syms=['🌸','🌸','🌸','💮','✿','❀','🌷'];
-  for(let i=0;i<24;i++){ const p=document.createElement('div'); p.className='petal'; p.textContent=syms[Math.floor(Math.random()*syms.length)];
-    p.style.left=Math.random()*100+'%'; p.style.fontSize=(Math.random()*14+10)+'px'; p.style.animationDuration=(Math.random()*10+10)+'s'; p.style.animationDelay=(Math.random()*14)+'s'; c.appendChild(p); } })();
+/* ═══════ 🌸 PETALS — SCATTERED FROM PAGE LOAD ═══════ */
+(function makePetals(){
+  const c=document.getElementById('petals');
+  const syms=['🌸','🌸','🌸','💮','✿','❀','🌷'];
+  const count=24;
+  const duration=20; // seconds for full fall
+  for(let i=0;i<count;i++){
+    const p=document.createElement('div');
+    p.className='petal';
+    p.textContent=syms[Math.floor(Math.random()*syms.length)];
+    // Random horizontal position
+    p.style.left=Math.random()*100+'%';
+    // Random size
+    p.style.fontSize=(Math.random()*14+10)+'px';
+    // Random fall duration
+    const dur=Math.random()*10+12;
+    p.style.animationDuration=dur+'s';
+    // Negative delay = petal is already partway down the screen at load
+    const negDelay=-(Math.random()*dur);
+    p.style.animationDelay=negDelay+'s';
+    c.appendChild(p);
+  }
+})();
 
 const sparkSyms=['✨','🌸','⭐','💫']; let lastSpark=0;
 document.addEventListener('mousemove', e=>{ const now=performance.now(); if(now-lastSpark<55) return; lastSpark=now;
@@ -567,7 +601,7 @@ function burst(x,y,count,syms){ for(let i=0;i<count;i++){ const b=document.creat
   b.style.setProperty('--dx',Math.cos(ang)*dist+'px'); b.style.setProperty('--dy',Math.sin(ang)*dist+'px'); b.style.setProperty('--r',(Math.random()*360)+'deg');
   b.style.left=x+'px'; b.style.top=y+'px'; b.style.fontSize=(Math.random()*10+14)+'px';
   document.body.appendChild(b); setTimeout(()=>b.remove(),900); } }
-document.addEventListener('click', e=>{ if(e.target.closest('#buyModal, #stickyTicket, .btn-cute, button')) return; burst(e.clientX,e.clientY,6,['💖','🌸','✨']); });
+document.addEventListener('click', e=>{ if(e.target.closest('#buyModal, #stickyTicket, .btn-cute, .buy-btn, button')) return; burst(e.clientX,e.clientY,6,['💖','🌸','✨']); });
 
 const pb=document.getElementById('progressBar');
 window.addEventListener('scroll', ()=>{ const h=document.documentElement; pb.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'; });
